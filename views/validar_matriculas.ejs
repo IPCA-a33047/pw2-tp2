@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Validar Matrículas - IPCA</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; }
+        .tabela { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 15px; border-bottom: 1px solid #eee; text-align: left; }
+        th { background: #1a73e8; color: white; }
+        .btn-ok { background: #188038; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+        .btn-no { background: #d93025; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+        input[type="text"] { width: 90%; padding: 5px; border: 1px solid #ddd; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <a href="/">← Voltar ao Painel</a>
+    <h2>Pedidos de Matrícula Pendentes</h2>
+
+    <% if (pedidos.length === 0) { %>
+        <p>Não há pedidos de matrícula pendentes.</p>
+    <% } else { %>
+        <table class="tabela">
+            <tr>
+                <th>Aluno</th>
+                <th>Curso</th>
+                <th>Ano Letivo</th>
+                <th>Observações</th>
+                <th>Ação</th>
+            </tr>
+            <% pedidos.forEach(p => { %>
+            <tr>
+                <td><%= p.aluno_id.nome %></td>
+                <td><%= p.curso_id.nome %></td>
+                <td><%= p.ano_letivo %></td>
+                <form action="/validar-matriculas" method="POST">
+                    <input type="hidden" name="pedido_id" value="<%= p._id %>">
+                    <td><input type="text" name="observacoes" placeholder="Motivo..."></td>
+                    <td>
+                        <button type="submit" name="estado" value="Aprovada" class="btn-ok">Aprovar</button>
+                        <button type="submit" name="estado" value="Rejeitada" class="btn-no" style="margin-top:5px;">Rejeitar</button>
+                    </td>
+                </form>
+            </tr>
+            <% }) %>
+        </table>
+    <% } %>
+</body>
+</html>

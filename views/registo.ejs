@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Conta - IPCA</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #1a73e8; text-align: center; margin-bottom: 25px; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .btn { background: #1a73e8; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+        .alert { padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center; font-size: 0.9rem; }
+        .success { background: #e6f4ea; color: #1e8e3e; }
+        .error { background: #fce8e6; color: #d93025; }
+        .footer-link { text-align: center; margin-top: 20px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Registo Académico</h2>
+
+    <% if (message) { %>
+        <div class="alert <%= messageType %>"><%= message %></div>
+    <% } %>
+
+    <form action="/registo" method="POST">
+        <input type="text" name="nome" placeholder="Nome Completo" required>
+        <input type="email" name="email" placeholder="E-mail Institucional" required>
+        <input type="password" name="password" placeholder="Defina uma Password" required>
+        
+        <label style="font-size: 0.8rem; color: #666;">Tipo de Perfil:</label>
+        <select name="tipo">
+            <option value="aluno">Aluno</option>
+            <option value="funcionario">Funcionário (Serviços)</option>
+            <option value="gestor">Gestor Pedagógico</option>
+        </select>
+
+        <button type="submit" class="btn">Criar Minha Conta</button>
+    </form>
+
+    <div class="footer-link">
+        Já tem conta? <a href="/login" style="color: #1a73e8; text-decoration: none;">Faça Login aqui</a>
+    </div>
+</div>
+
+</body>
+</html>

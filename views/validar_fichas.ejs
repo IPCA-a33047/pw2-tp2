@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Validar Fichas - IPCA</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 15px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #1a73e8; color: white; }
+        .foto { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        textarea { width: 100%; border: 1px solid #ddd; border-radius: 4px; padding: 5px; }
+        .btn-app { background: #188038; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+        .btn-rej { background: #d93025; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <a href="/">← Voltar ao Painel</a>
+    <h2>Fichas de Aluno Pendentes (Para Validação)</h2>
+    
+    <% if (fichas.length === 0) { %>
+        <p>Não há fichas pendentes de validação.</p>
+    <% } else { %>
+        <table>
+            <tr>
+                <th>Foto</th>
+                <th>Aluno</th>
+                <th>Curso</th>
+                <th>Observações</th>
+                <th>Ação</th>
+            </tr>
+            <% fichas.forEach(f => { %>
+            <tr>
+                <td><img src="<%= f.foto_path %>" class="foto" onerror="this.src='/uploads/default.png'"></td>
+                <td><%= f.utilizador_id.nome %></td>
+                <td><%= f.curso_id.nome %></td>
+                <form action="/validar-fichas" method="POST">
+                    <input type="hidden" name="ficha_id" value="<%= f._id %>">
+                    <td>
+                        <textarea name="observacoes" placeholder="Justificação..."></textarea>
+                    </td>
+                    <td>
+                        <button type="submit" name="estado" value="Aprovada" class="btn-app">Aprovar</button>
+                        <button type="submit" name="estado" value="Rejeitada" class="btn-rej" style="margin-top:5px;">Rejeitar</button>
+                    </td>
+                </form>
+            </tr>
+            <% }) %>
+        </table>
+    <% } %>
+</body>
+</html>

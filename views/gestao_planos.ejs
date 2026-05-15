@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Planos - IPCA</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1a73e8; }
+        input, select { width: 100%; padding: 8px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .btn { background: #1a73e8; color: white; border: none; padding: 10px; width: 100%; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .msg { background: #e6f4ea; color: #1e8e3e; padding: 10px; border-radius: 4px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        th, td { border-bottom: 1px solid #eee; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <a href="/">← Voltar ao Painel</a>
+    <h2>Gestão de Cursos e Planos (RF2)</h2>
+
+    <% if (message) { %>
+        <div class="msg"><%= message %></div>
+    <% } %>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Novo Curso</h3>
+            <form action="/gestao-planos/curso" method="POST">
+                <input type="text" name="nome" placeholder="Ex: Engenharia de Sistemas" required>
+                <button type="submit" class="btn">Criar Curso</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Nova Disciplina (UC)</h3>
+            <form action="/gestao-planos/disciplina" method="POST">
+                <input type="text" name="nome" placeholder="Ex: Programação Web" required>
+                <button type="submit" class="btn">Criar UC</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Configurar Plano de Estudos</h3>
+            <form action="/gestao-planos/plano" method="POST">
+                <label>Curso:</label>
+                <select name="curso_id" required>
+                    <% cursos.forEach(c => { %>
+                        <option value="<%= c._id %>"><%= c.nome %></option>
+                    <% }) %>
+                </select>
+
+                <label>Disciplina:</label>
+                <select name="disciplina_id" required>
+                    <% disciplinas.forEach(d => { %>
+                        <option value="<%= d._id %>"><%= d.nome %></option>
+                    <% }) %>
+                </select>
+
+                <div style="display:flex; gap:10px;">
+                    <select name="ano_curricular"><option value="1">1º Ano</option><option value="2">2º Ano</option><option value="3">3º Ano</option></select>
+                    <select name="semestre"><option value="1">1º Sem</option><option value="2">2º Sem</option></select>
+                </div>
+                <button type="submit" class="btn">Adicionar ao Plano</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+        <h3>Plano de Estudos Atual</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Curso</th>
+                    <th>Ano/Sem</th>
+                    <th>Disciplina</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% planos.forEach(p => { %>
+                <tr>
+                    <td><%= p.curso_id.nome %></td>
+                    <td><%= p.ano_curricular %>ºA / <%= p.semestre %>ºS</td>
+                    <td><%= p.disciplina_id.nome %></td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

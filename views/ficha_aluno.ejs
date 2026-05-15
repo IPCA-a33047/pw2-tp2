@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Ficha - IPCA</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 40px; }
+        .form-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h2 { color: #1a73e8; margin-top: 0; }
+        label { display: block; margin-top: 15px; font-weight: 600; font-size: 0.9rem; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .btn-submit { background: #1a73e8; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; cursor: pointer; margin-top: 25px; font-weight: bold; }
+        .status-badge { display: inline-block; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin-bottom: 20px; }
+        .status-pendente { background: #fff3cd; color: #856404; }
+        .foto-preview { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid #1a73e8; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <a href="/" style="text-decoration: none; font-size: 0.8rem; color: #666;">← Voltar ao Painel</a>
+    <h2>Ficha de Aluno</h2>
+    
+    <% if (ficha) { %>
+        <div class="status-badge status-pendente">Estado Atual: <strong><%= ficha.estado %></strong></div>
+    <% } %>
+
+    <% if (message) { %>
+        <p style="color: red;"><%= message %></p>
+    <% } %>
+
+    <form action="/ficha-aluno" method="POST" enctype="multipart/form-data">
+        <% if (ficha && ficha.foto_path) { %>
+            <center><img src="<%= ficha.foto_path %>" class="foto-preview"></center>
+        <% } %>
+
+        <label>Fotografia de Rosto (JPG/PNG):</label>
+        <input type="file" name="foto" <%= ficha ? "" : "required" %>>
+
+        <label>Morada Completa:</label>
+        <input type="text" name="morada" value="<%= ficha ? ficha.morada : '' %>" placeholder="Rua, Número, Código Postal" required>
+
+        <label>Telemóvel:</label>
+        <input type="text" name="telemovel" value="<%= ficha ? ficha.telemovel : '' %>" placeholder="9xxxxxxxx" required>
+
+        <label>Curso Pretendido:</label>
+        <select name="curso_id" required>
+            <option value="">-- Selecione o curso --</option>
+            <% cursos.forEach(c => { %>
+                <option value="<%= c._id %>" <%= (ficha && ficha.curso_id && ficha.curso_id.toString() === c._id.toString()) ? "selected" : "" %>><%= c.nome %></option>
+            <% }) %>
+        </select>
+
+        <button type="submit" class="btn-submit">Submeter para Validação</button>
+    </form>
+</div>
+
+</body>
+</html>
